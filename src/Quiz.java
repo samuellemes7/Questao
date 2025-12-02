@@ -32,9 +32,7 @@ public class Quiz {
     // ---------------------------------------------------
 
     public static void main(String[] args) {
-        // Objeto Scanner para ler a entrada do usuário no console
         Scanner scanner = new Scanner(System.in);
-        // Lista para armazenar todas as perguntas
         List<Pergunta> quiz = new ArrayList<>();
         int pontuacao = 0;
 
@@ -98,8 +96,41 @@ public class Quiz {
                 'C'
         ));
 
+        // --- 5 NOVAS QUESTÕES DE JAVA BÁSICO ---
+
+        quiz.add(new Pergunta(
+                "Qual instrução é usada em Java para imprimir uma linha de texto no console, seguida por uma quebra de linha?",
+                new String[]{"System.out.print(\"Texto\");", "print.line(\"Texto\");", "System.out.println(\"Texto\");", "Console.writeLine(\"Texto\");", "System.out.output(\"Texto\");"},
+                'C'
+        ));
+
+        quiz.add(new Pergunta(
+                "Qual é a palavra-chave correta para iniciar um bloco de código que só deve ser executado se uma condição for verdadeira?",
+                new String[]{"loop", "while", "if", "else", "then"},
+                'C'
+        ));
+
+        quiz.add(new Pergunta(
+                "Qual operador lógico é usado para representar a operação E (AND) em Java?",
+                new String[]{"|", "&&", "!", "||", "<>"},
+                'B'
+        ));
+
+        quiz.add(new Pergunta(
+                "Qual é o nome correto do tipo de dado primitivo que armazena valores de verdadeiro ou falso?",
+                new String[]{"TrueFalse", "bool", "boolean", "logic", "BooleanValue"},
+                'C'
+        ));
+
+        quiz.add(new Pergunta(
+                "Qual é a sintaxe correta para declarar uma variável inteira chamada 'contador' e inicializá-la com o valor 1?",
+                new String[]{"contador int = 1;", "int contador = 1;", "int 1 = contador;", "integer contador = 1;", "declare int contador = 1;"},
+                'B'
+        ));
+
+
         System.out.println("--- BEM-VINDO AO QUIZ BÁSICO DE JAVA ---");
-        System.out.println("Responda às 10 perguntas digitando a letra da alternativa correta (A, B, C, D ou E).");
+        System.out.println("Responda às 15 perguntas digitando a letra da alternativa correta (A, B, C, D ou E).");
 
         for (int i = 0; i < quiz.size(); i++) {
             Pergunta p = quiz.get(i);
@@ -108,7 +139,6 @@ public class Quiz {
             String entrada = scanner.nextLine();
             char respostaUsuario = ' ';
 
-            // Garante que a entrada não está vazia e pega o primeiro caractere
             if (!entrada.isEmpty()) {
                 respostaUsuario = entrada.toUpperCase().charAt(0);
             }
